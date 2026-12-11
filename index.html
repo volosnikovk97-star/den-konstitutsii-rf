@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Викторина «Знаешь ли ты Конституцию?»</title>
+<meta name="claude:search" content="Викторина на русском языке из 12 вопросов о Конституции Российской Федерации. Сверху развевающийся российский флаг, у каждого вопроса значок, таймер, подсветка правильных ответов и шуточное звание в конце с кнопкой поделиться. Похоже на тест по праву или обществознанию.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&family=Spectral:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--mute:#5b6781;--blue:#0039a6;--red:#d52b1e;--ok:#1b8a4b;--okbg:#e3f5ea;--badbg:#fde8e6;--line:#d9e0ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--card:#16213a;--ink:#eef2fb;--mute:#9fabc6;--blue:#6f97ff;--red:#ff6a5c;--ok:#4fd88a;--okbg:#12382a;--badbg:#44201f;--line:#2a3857}}
+:root[data-theme="dark"]{--bg:#0d1526;--card:#16213a;--ink:#eef2fb;--mute:#9fabc6;--blue:#6f97ff;--red:#ff6a5c;--ok:#4fd88a;--okbg:#12382a;--badbg:#44201f;--line:#2a3857}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,"Segoe UI",Arial,sans-serif;line-height:1.5}
+header{text-align:center;padding:20px 16px 0}
+#flag{display:block;margin:0 auto;width:min(320px,80vw);height:auto;filter:drop-shadow(0 10px 14px rgba(20,33,61,.25))}
+h1{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:800;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.15;margin:18px auto 6px;max-width:20ch}
+.sub{color:var(--mute);margin:0 auto 18px;max-width:46ch}
+main{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(20,33,61,.08)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 22px;background:var(--blue);color:#fff;cursor:pointer}
+:root:not([data-theme="light"]) .btn{color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.center{text-align:center}
+.badges{display:flex;justify-content:center;gap:10px;margin:0 0 18px;font-size:1.6rem}
+.badges span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-weight:600;color:var(--mute)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .3s}
+.timer{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left}
+.timer.low i{background:var(--red)}
+.qhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.ico{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem;background:var(--bg);border:2px solid var(--blue)}
+h2{font-family:Spectral,Georgia,serif;font-size:1.25rem;line-height:1.3;margin:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .m{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;border:2px solid var(--line)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .m{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--badbg);border-color:var(--red)}
+.opt.bad .m{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.next{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
+.msg{font-weight:600}
+.rank{border:3px solid var(--blue);border-radius:20px;padding:22px 18px;background:var(--card);position:relative;overflow:hidden}
+.rank:before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:linear-gradient(#fff 0 33%,#0039a6 33% 66%,#d52b1e 66%)}
+.rank .big{font-size:3.4rem;margin-top:8px}
+.rank h3{font-family:Spectral,Georgia,serif;font-size:1.7rem;margin:6px 0}
+.score{font-weight:800;font-size:1.1rem;color:var(--blue)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <canvas id="flag" width="640" height="420" role="img" aria-label="Развевающийся флаг Российской Федерации"></canvas>
+  <h1>Знаешь ли ты Конституцию России?</h1>
+  <p class="sub">12 вопросов, по 20 секунд на каждый. Правильные ответы подсвечиваются сразу.</p>
+</header>
+<main>
+  <section id="start" class="card center">
+    <div class="badges" aria-hidden="true"><span>⚖️</span><span>📜</span><span>🏛️</span><span>🛡️</span></div>
+    <p>Проверьте, как хорошо вы помните Основной закон: даты, статьи, права и устройство власти.</p>
+    <button class="btn" id="go">Начать викторину</button>
+  </section>
+
+  <section id="quiz" class="card hide" aria-live="polite">
+    <div class="top"><span id="cnt">1 / 12</span><div class="bar"><i id="prog"></i></div><span id="sc">⭐ 0</span></div>
+    <div class="timer" id="tm"><i id="tmi"></i></div>
+    <div class="qhead"><div class="ico" id="ico" aria-hidden="true"></div><h2 id="q"></h2></div>
+    <div class="opts" id="opts"></div>
+    <div class="next"><span class="msg" id="msg"></span><button class="btn hide" id="nx">Дальше</button></div>
+  </section>
+
+  <section id="end" class="hide">
+    <div class="rank center" id="card">
+      <div class="big" id="rico"></div>
+      <h3 id="rt"></h3>
+      <div class="score" id="rs"></div>
+      <p id="rd"></p>
+    </div>
+    <div class="row">
+      <button class="btn" id="share">Поделиться результатом</button>
+      <button class="btn alt" id="again">Пройти ещё раз</button>
+    </div>
+    <p class="center msg" id="shmsg" role="status"></p>
+  </section>
+</main>
+<script>
+(function(){
+var Q=[
+["Когда была принята действующая Конституция Российской Федерации?","📅",["7 ноября 1991 года","12 декабря 1993 года (на всенародном голосовании)","12 июня 1990 года","25 декабря 1993 года"],1],
+["Что, согласно статье 2 Конституции РФ, является высшей ценностью в государстве?","❤️",["Территориальная целостность и суверенитет","Человек, его права и свободы","Государственная власть и закон","Экономическая стабильность"],1],
+["Кто является носителем суверенитета и единственным источником власти в Российской Федерации? (ст. 3)","👥",["Президент РФ","Федеральное Собрание","Её многонациональный народ","Правительство РФ"],2],
+["Какой статус имеет Российская Федерация в вопросах религии согласно статье 14?","🕊️",["Государство с официальной государственной религией","Атеистическое государство","Светское государство","Конфессиональное государство"],2],
+["Какая статья Конституции РФ гарантирует каждому право на жизнь?","🌱",["Статья 19","Статья 20","Статья 29","Статья 45"],1],
+["С какого возраста гражданин России может самостоятельно осуществлять в полном объёме свои права и обязанности? (ст. 60)","🎂",["С 14 лет","С 16 лет","С 18 лет","С 21 года"],2],
+["На какие три ветви делится государственная власть в России согласно статье 10?","🏛️",["Федеральную, региональную и муниципальную","Законодательную, исполнительную и судебную","Президентскую, парламентскую и народную","Правовую, экономическую и социальную"],1],
+["Кто является Верховным Главнокомандующим Вооружёнными Силами РФ? (ст. 87)","🎖️",["Министр обороны РФ","Председатель Правительства РФ","Президент Российской Федерации","Секретарь Совета Безопасности РФ"],2],
+["Сколько глав содержится в действующей Конституции Российской Федерации?","📖",["7 глав","9 глав (и 2 раздела)","12 глав","15 глав"],1],
+["Может ли гражданин Российской Федерации быть лишён своего гражданства или права изменить его? (ст. 6)","🪪",["Да, по решению суда за тяжкие преступления","Да, при переезде в другую страну навсегда","Нет, это запрещено Конституцией","Только по указу Президента РФ"],2],
+["Что гарантирует статья 43 Конституции РФ?","🎓",["Право на жилище","Право на отдых","Право на образование","Право на охрану здоровья"],2],
+["Какая из перечисленных глав Конституции РФ относится к «неизменяемым» (Федеральное Собрание не может её пересмотреть самостоятельно, согласно ст. 135)?","🔒",["Глава 4 «Президент Российской Федерации»","Глава 6 «Правительство Российской Федерации»","Глава 1 «Основы конституционного строя» (а также главы 2 и 9)","Глава 8 «Местное самоуправление»"],2]
+];
+var R=[
+[0,3,"🧳","Турист в правовом поле","Вы точно слышали, что где-то есть Главный закон, и даже примерно знаете, какого цвета его обложка. Отличный повод заглянуть в Конституцию на пару минут — там много интересного про ваши права!"],
+[4,6,"📎","Стажёр юридического отдела","База есть, интуиция работает, но в номерах статей пока лёгкий туман. В споре с соседями вы уже держитесь уверенно, но заглянуть в шпаргалку перед решающим аргументом всё же стоит."],
+[7,9,"🔨","Народный заседатель","Вы отлично ориентируетесь в своих правах и устройстве государства. С такими знаниями можно смело идти в жюри правовой олимпиады или объяснять друзьям, чем Совет Федерации отличается от Госдумы."],
+[10,12,"🏆","Хранитель Основного закона","Блестящий результат! Вы знаете Конституцию так, будто сами помогали редактировать её в 1993 году. Ваши права под надёжной защитой — вы знаете каждую статью в лицо."]
+];
+var T=20,i=0,score=0,locked=false,tid=null,t0=0,last=null;
+var $=function(id){return document.getElementById(id)};
+function show(id){["start","quiz","end"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function render(){
+  var d=Q[i];locked=false;
+  $("cnt").textContent=(i+1)+" / "+Q.length;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("sc").textContent="⭐ "+score;
+  $("ico").textContent=d[1];$("q").textContent=d[0];
+  $("msg").textContent="";$("nx").classList.add("hide");
+  var o=$("opts");o.innerHTML="";
+  shuffle(d[2].map(function(t,n){return {t:t,c:n===d[3]}})).forEach(function(x,n){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    b.innerHTML='<span class="m">'+"АБВГ".charAt(n)+'</span><span></span>';
+    b.lastChild.textContent=x.t;b.dataset.c=x.c?"1":"0";
+    b.onclick=function(){pick(b)};o.appendChild(b);
+  });
+  startTimer();
+}
+function startTimer(){
+  clearInterval(tid);t0=Date.now();$("tm").classList.remove("low");$("tmi").style.transform="scaleX(1)";
+  tid=setInterval(function(){
+    var left=T-(Date.now()-t0)/1000;
+    $("tmi").style.transform="scaleX("+Math.max(left/T,0)+")";
+    $("tm").classList.toggle("low",left<=5);
+    if(left<=0){clearInterval(tid);reveal(null,"⏰ Время вышло")}
+  },100);
+}
+function reveal(chosen,text){
+  if(locked)return;locked=true;clearInterval(tid);
+  var ok=chosen&&chosen.dataset.c==="1";
+  [].forEach.call($("opts").children,function(b){
+    b.disabled=true;
+    if(b.dataset.c==="1"){b.classList.add("ok");b.firstChild.textContent="✓"}
+    else if(b===chosen){b.classList.add("bad");b.firstChild.textContent="✕"}
+  });
+  if(ok)score++;
+  $("sc").textContent="⭐ "+score;
+  $("msg").textContent=text||(ok?"✅ Верно!":"❌ Не совсем");
+  $("nx").textContent=i===Q.length-1?"Результат":"Дальше";
+  $("nx").classList.remove("hide");$("nx").focus();
+}
+function pick(b){reveal(b)}
+function finish(){
+  var r=R.filter(function(x){return score>=x[0]&&score<=x[1]})[0];last=r;
+  $("rico").textContent=r[2];$("rt").textContent=r[3];
+  $("rs").textContent="Результат: "+score+" из "+Q.length;$("rd").textContent=r[4];
+  $("shmsg").textContent="";show("end");
+}
+$("go").onclick=function(){i=0;score=0;show("quiz");render()};
+$("nx").onclick=function(){if(i<Q.length-1){i++;render()}else{$("prog").style.width="100%";finish()}};
+$("again").onclick=function(){i=0;score=0;show("quiz");render()};
+$("share").onclick=function(){
+  var txt=last[2]+" Я — «"+last[3]+"»! Правильных ответов: "+score+" из "+Q.length+". А вы хорошо знаете Конституцию России?";
+  function done(m){$("shmsg").textContent=m}
+  if(navigator.share){navigator.share({title:"Викторина по Конституции РФ",text:txt}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done("Текст скопирован — вставьте его в сообщение")}).catch(function(){done(txt)})}
+  else done(txt);
+};
+
+/* Animated flag */
+var c=$("flag"),g=c.getContext("2d"),W=c.width,H=c.height,mq=matchMedia("(prefers-reduced-motion: reduce)");
+function flag(t){
+  g.clearRect(0,0,W,H);
+  var fw=520,fh=346,x0=70,y0=44,step=4,amp=16;
+  g.fillStyle="#7a5a3a";g.beginPath();g.roundRect?g.roundRect(48,26,12,380,6):g.rect(48,26,12,380);g.fill();
+  g.fillStyle="#d4a82f";g.beginPath();g.arc(54,24,10,0,7);g.fill();
+  var cols=["#ffffff","#0039a6","#d52b1e"];
+  for(var x=0;x<fw;x+=step){
+    var p=x/fw,ph=p*7-t*2.4;
+    var dy=Math.sin(ph)*amp*p;
+    var sh=Math.cos(ph)*p;
+    for(var s=0;s<3;s++){
+      g.fillStyle=cols[s];g.fillRect(x0+x,y0+dy+s*fh/3,step+1,fh/3+1);
+    }
+    g.fillStyle=sh>0?"rgba(255,255,255,"+(sh*.18)+")":"rgba(0,10,40,"+(-sh*.28)+")";
+    g.fillRect(x0+x,y0+dy,step+1,fh);
+  }
+  g.strokeStyle="rgba(20,33,61,.18)";g.lineWidth=1;
+  g.strokeRect(x0+.5,y0+.5,4,fh);
+}
+function loop(ms){flag(ms/1000);if(!mq.matches)requestAnimationFrame(loop)}
+if(mq.matches)flag(1);else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
